@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+@use "themecolors/blue_theme";
+
+@use "variables" as *;
+@use "override-component";
+@use "theme-variables/default-variables";
+@use "theme-variables/light-theme-variables";
+
+//container layout
+@use "layouts/transitions";
+@use "helpers/color";
+@use "helpers/border-color";
+@use "helpers/icon-size";
+@use "container";
+@use "layouts/layouts";
+@use "grid/grid";
+@use "helpers/custom-flex";
+@use "helpers/index";
+
+@use "pages/auth";
+@use "pages/dashboards";
+
+// Keep notifications visible at the viewport's top-right above the app shell.
+.toast-container.toast-top-right {
+  position: fixed !important;
+  top: 10px !important;
+  right: 24px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 999999 !important;
+  max-width: calc(100vw - 32px);
+}
+
+.toast-container.toast-top-right .ngx-toastr {
+  width: min(360px, calc(100vw - 32px));
+}
